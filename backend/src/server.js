@@ -17,7 +17,13 @@ if (!process.env.JWT_SECRET) {
 
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: ['http://localhost:5173', 'https://v27.itmonster.com.np'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Authorization', 'Content-Type'],
+  })
+);
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);
