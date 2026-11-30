@@ -1,5 +1,6 @@
 const TOKEN_KEY = 'notewell_token';
 const USER_KEY = 'notewell_user';
+const API_URL = import.meta.env.VITE_API_URL || '';
 
 export function getSession() {
   const token = localStorage.getItem(TOKEN_KEY);
@@ -23,7 +24,7 @@ async function request(path, { method = 'GET', body } = {}) {
   if (token) headers.Authorization = `Bearer ${token}`;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
 
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_URL}/api${path}`, {
     method,
     headers,
     body: body !== undefined ? JSON.stringify(body) : undefined,
